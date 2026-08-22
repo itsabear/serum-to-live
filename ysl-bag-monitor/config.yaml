@@ -29,8 +29,10 @@ price:
     the landed cost meaningfully over 4000 NIS so the buyer knows.
 
 alert:
-  channels: [push, email]           # both — configured on the scheduled Routine
+  channels: [email]                 # email is the confirmed channel (sent via Gmail connector)
   email_to: omribehr@gmail.com
+  # Email is sent directly with the Gmail send_message tool from the watcher session.
+  # Push depends on the Claude mobile app being installed/signed in.
   only_new: true                    # never re-alert a listing already in seen.json
   digest: true                      # one message per run summarizing all new matches with links
 

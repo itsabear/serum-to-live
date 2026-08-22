@@ -37,6 +37,16 @@ this. Editing `config.yaml` changes the target; editing this file changes the pr
    `claude/ysl-bag-price-monitor-qmq72a`. If nothing new was found, do NOT send an alert and do
    NOT commit — just end quietly.
 
+## Data-access constraint (important)
+- This environment's network **blocks direct page fetch (WebFetch) to the shopping sites**
+  (Vestiaire, Fashionphile, The RealReal, eBay, etc. return "egress blocked"). **WebSearch works**
+  and its result snippets usually include the price and title. So: rely on WebSearch, read the
+  price from the snippet, and enforce the ≤4000 NIS cap on what the snippet shows.
+- If a listing clearly matches the bag type but the snippet does NOT show a price, still include it
+  in the email but flag it "price not shown — verify at link" rather than dropping it.
+- Exact live price and price-drop detection are therefore best-effort: alerts are keyed on new
+  matching listing URLs, with price shown whenever search exposes it.
+
 ## Notes
 - Prefer the item's own listing page as the canonical link. If a page 403s or needs login,
   include the search-results/deep link so the user can still click through.

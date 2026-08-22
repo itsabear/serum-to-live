@@ -37,6 +37,10 @@ past the cap, so the 4000 NIS ceiling stays meaningful.
 
 ## The Routine
 
-Managed as a scheduled trigger (Routine) on this account. Cadence: hourly. Alerts: push +
-email to `omribehr@gmail.com`. Disable it to pause; re-enable to resume. Its `trigger_id` is
-recorded when the Routine is created.
+Managed as a scheduled trigger (Routine) on this account, `trig_015kCw3TmBqvAQab4iUHb5g2`,
+cadence hourly. It fires into the owner's watcher session (which holds the Gmail connector) and
+**emails the digest directly to `omribehr@gmail.com`** via Gmail — this is the confirmed alert
+channel. (An earlier design used fresh per-run sessions + the platform notification channel, but
+this org doesn't grant those sessions Gmail and that channel didn't deliver, so email now goes
+through the Gmail connector instead.) Push depends on the Claude mobile app being installed and
+signed in; email is the reliable channel. Disable the Routine to pause; re-enable to resume.
