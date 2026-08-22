@@ -1,4 +1,19 @@
 {
   "_comment": "State file. Each run appends the canonical URLs of listings it has already alerted on, so the same bag is never reported twice. Keyed by listing URL.",
-  "listings": []
+  "listings": [
+    {
+      "url": "https://poshmark.com/listing/Yves-Saint-Laurent-Messenger-Bag-67314570c9af8cc4827da8f1",
+      "title": "Yves Saint Laurent Messenger Bag (black leather, unisex)",
+      "price": "~$520 (≈1900 NIS)",
+      "source": "Poshmark",
+      "alerted_at": "2026-08-22"
+    },
+    {
+      "url": "https://poshmark.com/listing/Saint-Laurent-Rivington-Messenger-Bag-6424b26097b5d0c5899e0cf0",
+      "title": "Saint Laurent Rivington Messenger Bag (men's)",
+      "price": "to confirm",
+      "source": "Poshmark",
+      "alerted_at": "2026-08-22"
+    }
+  ]
 }
