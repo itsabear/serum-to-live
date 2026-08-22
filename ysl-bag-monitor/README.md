@@ -5,12 +5,12 @@ Saint Laurent black leather bag** — shoulder bag, messenger/crossbody, satchel
 **at or under 4,000 NIS**, and alerts the owner (push + email) the moment a new match appears with
 a direct link.
 
-"24/7" in practice means an automatic sweep **every ~6 hours** (a few times a day). Between sweeps
-nothing runs — each sweep is a fresh check of live listings.
+"24/7" in practice means an automatic **hourly** sweep. Between sweeps nothing runs — each sweep is
+a fresh check of live listings.
 
 ## How it works
 
-A scheduled **Routine** fires on a cron (`0 */6 * * *`). Each firing spins up a fresh session that:
+A scheduled **Routine** fires on a cron (`0 * * * *`, hourly). Each firing spins up a fresh session that:
 
 1. reads already-seen listings from [`seen.json`](./seen.json),
 2. searches the sources in [`config.yaml`](./config.yaml) + fresh keyword queries,
@@ -37,6 +37,6 @@ past the cap, so the 4000 NIS ceiling stays meaningful.
 
 ## The Routine
 
-Managed as a scheduled trigger (Routine) on this account. Cadence: every 6 hours. Alerts: push +
+Managed as a scheduled trigger (Routine) on this account. Cadence: hourly. Alerts: push +
 email to `omribehr@gmail.com`. Disable it to pause; re-enable to resume. Its `trigger_id` is
 recorded when the Routine is created.

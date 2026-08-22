@@ -35,8 +35,8 @@ alert:
   digest: true                      # one message per run summarizing all new matches with links
 
 schedule:
-  cadence: every 6 hours            # "a few times a day"
-  # cron (UTC): 0 */6 * * *  -> anchored to creation minute by the scheduler
+  cadence: hourly                   # every hour
+  # cron (UTC): 0 * * * *  -> anchored to creation minute by the scheduler
 
 sources:
   international:
