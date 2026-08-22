@@ -1,0 +1,74 @@
+# YSL Second-Hand Bag Watcher — search configuration
+# Edit this file to change what the watcher looks for. It is read on every run.
+
+target:
+  brand: ["Yves Saint Laurent", "Saint Laurent", "YSL"]
+  gender: men            # men's bags (women's/unisex only if explicitly usable as a men's carry)
+  color: black
+  material: leather      # real leather only — exclude canvas / nylon / suede-only
+  styles:                # any ONE of these qualifies
+    - shoulder bag
+    - messenger / crossbody   # men's "shoulder bag" is usually listed as messenger or crossbody
+    - satchel
+    - duffel / weekender / holdall
+  exclude_styles:        # do NOT alert on these
+    - backpack
+    - belt bag / bum bag / fanny pack
+    - wallet / cardholder / pouch / clutch (small leather goods)
+    - tote (women's)
+    - women-only styles (Loulou, Kate, Sunset, Envelope, Niki, etc.) unless clearly a men's shoulder/messenger
+
+price:
+  cap_ils: 4000          # hard maximum, in Israeli New Shekels (NIS/ILS)
+  # Approximate equivalents (RE-CHECK the live rate every run; the ILS cap is the source of truth):
+  #   ~ $1,150 USD   ~ €1,150 EUR   ~ £980 GBP
+  include_shipping_estimate: true   # when comparing, note if item+shipping to Israel likely exceeds the cap
+  note: >
+    Alert on anything at or under the cap. For international listings, the item price is what
+    matters for the alert; add a short "+ shipping/import to IL" note when it's likely to push
+    the landed cost meaningfully over 4000 NIS so the buyer knows.
+
+alert:
+  channels: [push, email]           # both — configured on the scheduled Routine
+  email_to: omribehr@gmail.com
+  only_new: true                    # never re-alert a listing already in seen.json
+  digest: true                      # one message per run summarizing all new matches with links
+
+schedule:
+  cadence: every 6 hours            # "a few times a day"
+  # cron (UTC): 0 */6 * * *  -> anchored to creation minute by the scheduler
+
+sources:
+  international:
+    - name: Vestiaire Collective
+      urls:
+        - https://us.vestiairecollective.com/men-bags/bags/saint-laurent/black/
+        - https://us.vestiairecollective.com/men-bags/bags/saint-laurent/leather/
+    - name: FASHIONPHILE
+      urls:
+        - https://www.fashionphile.com/l/saint-laurent-crossbody-bags
+        - https://www.fashionphile.com/l/saint-laurent-shoulder-bags
+        - https://www.fashionphile.com/shop/brands/ysl
+    - name: The RealReal
+      urls:
+        - https://www.therealreal.com/designers/saint-laurent/men/bags/messenger-bags
+        - https://www.therealreal.com/products?keywords=saint%20laurent%20men%20black%20leather%20bag
+    - name: Rebag
+      urls:
+        - https://shop.rebag.com/collections/saint-laurent
+    - name: eBay
+      urls:
+        - https://www.ebay.com/b/Saint-Laurent-Black-Leather-Bags-for-Men/52357/bn_112551615
+        - https://www.ebay.com/sch/i.html?_nkw=saint+laurent+men+black+leather+shoulder+bag&LH_ItemCondition=3000&_sop=10
+    - name: Grailed
+      urls:
+        - https://www.grailed.com/shop?query=saint%20laurent%20black%20leather%20bag
+  israel:
+    - name: Yad2
+      urls:
+        - https://www.yad2.co.il/products/search?text=%D7%A1%D7%9F%20%D7%9C%D7%95%D7%A8%D7%9F%20%D7%AA%D7%99%D7%A7
+        - https://www.yad2.co.il/products/search?text=YSL%20bag
+    - name: Facebook Marketplace (Israel)
+      urls:
+        - https://www.facebook.com/marketplace/category/search/?query=saint%20laurent%20bag
+      note: Requires login; best-effort via public search snippets.

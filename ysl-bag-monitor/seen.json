@@ -1,0 +1,4 @@
+{
+  "_comment": "State file. Each run appends the canonical URLs of listings it has already alerted on, so the same bag is never reported twice. Keyed by listing URL.",
+  "listings": []
+}
