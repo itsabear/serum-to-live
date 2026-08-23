@@ -14,6 +14,20 @@
       "price": "to confirm",
       "source": "Poshmark",
       "alerted_at": "2026-08-22"
+    },
+    {
+      "url": "https://www.fashionphile.com/products/saint-laurent-leather-muse-messenger-bag-black-39122",
+      "title": "Saint Laurent Leather Muse Messenger Bag, Black (#39122)",
+      "price": "~$877.50 (≈3200 NIS)",
+      "source": "FASHIONPHILE",
+      "alerted_at": "2026-08-23"
+    },
+    {
+      "url": "https://www.fashionphile.com/p/saint-laurent-calfskin-muse-messenger-bag-black-134978",
+      "title": "Saint Laurent Calfskin Muse Messenger Bag, Black (#134978)",
+      "price": "to confirm",
+      "source": "FASHIONPHILE",
+      "alerted_at": "2026-08-23"
     }
   ]
 }
