@@ -4,7 +4,7 @@ namespace {
 // B Slab front panel, millimetres (same numbers as mr1_parts.py)
 constexpr float kPanelW = 210.4f, kPanelH = 112.0f, kRadius = 7.0f;
 constexpr float kWinX = 8.4f, kWinY = 12.95f, kWinW = 193.6f, kWinH = 61.9f;
-constexpr float kRowY = 93.9f, kKey = 14.0f;
+constexpr float kRowY = 93.9f, kKey = 9.5f;   // 9.5 mm LED buttons, no printed caps
 constexpr float kKeyX[MR_KEY_COUNT] = {74.12f, 94.44f, 114.76f, 135.08f, 155.4f};
 constexpr const char* kKeyName[MR_KEY_COUNT] = {"A", "B", "WIDE", "HOLD", "RESET"};
 constexpr float kKnobX = 188.4f, kKnobR = 11.0f;
@@ -119,29 +119,29 @@ void MR1Editor::paint(juce::Graphics& g) {
     g.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 3.6f * s, juce::Font::bold));
     g.drawText("mr-1", mm(9, kRowY, 30, 5), juce::Justification::centredLeft);
 
-    // keys, LED pips, engraved legends
+    // keys: 9.5 mm LED buttons; the whole cap glows orange when its function is on
     for (int k = 0; k < MR_KEY_COUNT; ++k) {
         auto r = keyRect(k);
         const bool down = pressedKey == k;
-        g.setColour(cEdge);
-        g.fillRoundedRectangle(r.translated(0, (down ? 0.4f : 0.9f) * s), 1.8f * s);
-        r = r.translated(0, down ? 0.5f * s : 0.0f);
-        g.setColour(cKey);
-        g.fillRoundedRectangle(r, 1.8f * s);
-        g.setColour(cEdge);
-        g.drawRoundedRectangle(r, 1.8f * s, 0.3f * s);
-        const auto pip = juce::Point<float>(r.getCentreX() + 3.6f * s, r.getCentreY() - 3.6f * s);
-        if (leds[static_cast<size_t>(k)]) {
-            g.setColour(cOrange.withAlpha(0.22f));
-            g.fillEllipse(juce::Rectangle<float>(4.2f * s, 4.2f * s).withCentre(pip));
-            g.setColour(cOrange);
+        const bool keyLit = leds[static_cast<size_t>(k)] != 0;
+        g.setColour(juce::Colour(0xff6b6b66));
+        g.fillRoundedRectangle(r.expanded(0.25f * s), 0.8f * s);            // the 10 mm hole
+        r = r.translated(0, down ? 0.3f * s : 0.0f);
+        if (keyLit) {
+            g.setColour(cOrange.withAlpha(0.35f));
+            g.fillRoundedRectangle(r.expanded(1.6f * s), 2.0f * s);
+            juce::ColourGradient glow(juce::Colour(0xffffb07f), r.getCentreX(), r.getCentreY(),
+                                      juce::Colour(0xffff5a14), r.getRight(), r.getBottom(), true);
+            g.setGradientFill(glow);
         } else {
-            g.setColour(cUnlit);
+            g.setColour(juce::Colour(0xffecebe4));
         }
-        g.fillEllipse(juce::Rectangle<float>(2.2f * s, 2.2f * s).withCentre(pip));
+        g.fillRoundedRectangle(r, 0.6f * s);
+        g.setColour(keyLit ? juce::Colour(0xffe04000) : juce::Colour(0xffc4c3bb));
+        g.drawRoundedRectangle(r, 0.6f * s, 0.25f * s);
         g.setColour(cLegend);
         g.setFont(juce::FontOptions(2.6f * s, juce::Font::bold));
-        g.drawText(kKeyName[k], mm(kKeyX[k] - 10, kRowY + 7.6f, 20, 4), juce::Justification::centred);
+        g.drawText(kKeyName[k], mm(kKeyX[k] - 10, kRowY + 6.2f, 20, 4), juce::Justification::centred);
     }
 
     // knob
