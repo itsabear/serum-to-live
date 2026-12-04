@@ -66,7 +66,7 @@ screen_back = face_back - STACK
 
 ROW_Y = pocket_bot - 1.6 - 6.8 - 7.3          # rib, clip boss band, half a key
 ENC_X = W / 2 - 22.0
-KEY_X = [ENC_X - 33.0 - KEY_PITCH * (len(KEYS) - 1 - i) for i in range(len(KEYS))]
+KEY_X = [KEY_PITCH * (i - (len(KEYS) - 1) / 2) for i in range(len(KEYS))]   # centred under the screen
 CLIP_X = [-(SG_W / 2 - 30), (SG_W / 2 - 30)]   # clear of the encoder body
 CLIP_Y = [POCKET_CY + POCKET_H / 2 + 3.6, pocket_bot - 1.6 - 3.4]
 PCB_Z  = D + BTN_PROUD - BTN_H                 # top face of the control perfboard

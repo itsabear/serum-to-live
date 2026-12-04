@@ -5,7 +5,7 @@ namespace {
 constexpr float kPanelW = 210.4f, kPanelH = 112.0f, kRadius = 7.0f;
 constexpr float kWinX = 8.4f, kWinY = 12.95f, kWinW = 193.6f, kWinH = 61.9f;
 constexpr float kRowY = 93.9f, kKey = 9.5f;   // 9.5 mm LED buttons, no printed caps
-constexpr float kKeyX[MR_KEY_COUNT] = {74.12f, 94.44f, 114.76f, 135.08f, 155.4f};
+constexpr float kKeyX[MR_KEY_COUNT] = {64.56f, 84.88f, 105.2f, 125.52f, 145.84f};   // centred under the screen
 constexpr const char* kKeyName[MR_KEY_COUNT] = {"A", "B", "WIDE", "HOLD", "RESET"};
 constexpr float kKnobX = 188.4f, kKnobR = 11.0f;
 constexpr float kMargin = 10.0f;   // stage around the panel, mm
