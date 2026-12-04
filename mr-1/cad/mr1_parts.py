@@ -20,10 +20,12 @@ from manifold3d import Manifold, CrossSection, JoinType, FillRule, set_circular_
 set_circular_segments(64)
 
 # ---------------------------------------------------------------- parameters
-SG_W, SG_H = 205.0, 68.0   # screen cover glass outline           MEASURE
-SG_T       = 6.0           # glass + LCD + backlight, front to back MEASURE
-AA_W, AA_H = 191.6, 59.9   # active area (from 7.9" at 1280x400)  MEASURE
-AA_DX, AA_DY = 0.0, 0.0    # active area offset from glass centre MEASURE
+SG_W, SG_H = 208.5, 69.75  # screen cover glass outline, measured 4 Dec
+SG_T       = 6.0           # glass + LCD + backlight, front to back (estimate)
+CLIP_GAP   = 1.5           # clip posts stop this far short of the screen back, so the
+                            # screws always pull the clips onto it: works for SG_T 4.5 .. 8
+AA_W, AA_H = 192.5, 60.75  # lit area: 8 mm borders each side, 4.5 mm top (bottom assumed 4.5)
+AA_DX, AA_DY = 0.0, 0.0    # sides measured equal; vertical assumes equal top/bottom
 ACR_T      = 2.0           # smoked acrylic window
 FIT        = 0.3           # clearance per side for glass / acrylic
 
@@ -133,7 +135,7 @@ def front_panel():
     # bosses: screen clips, control board, back shell
     for x in CLIP_X:
         for y in CLIP_Y:
-            body += cyl(BOSS, screen_back, face_back, x, y)
+            body += cyl(BOSS, screen_back + CLIP_GAP, face_back, x, y)
     for x in PCB_BOSS_X:
         body += cyl(BOSS, PCB_Z, face_back, x, ROW_Y)
     for (x, y) in CORNER:
@@ -151,7 +153,7 @@ def front_panel():
     # pilot holes
     for x in CLIP_X:
         for y in CLIP_Y:
-            body -= cyl(PILOT, screen_back - 1, face_back - 0.8, x, y)
+            body -= cyl(PILOT, screen_back + CLIP_GAP - 1, face_back - 0.8, x, y)
     for x in PCB_BOSS_X:
         body -= cyl(PILOT, PCB_Z - 1, face_back - 0.8, x, ROW_Y)
     for (x, y) in CORNER:

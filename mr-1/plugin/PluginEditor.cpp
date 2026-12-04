@@ -2,12 +2,12 @@
 
 namespace {
 // B Slab front panel, millimetres (same numbers as mr1_parts.py)
-constexpr float kPanelW = 210.4f, kPanelH = 112.0f, kRadius = 7.0f;
-constexpr float kWinX = 8.4f, kWinY = 12.95f, kWinW = 193.6f, kWinH = 61.9f;
-constexpr float kRowY = 93.9f, kKey = 9.5f;   // 9.5 mm LED buttons, no printed caps
-constexpr float kKeyX[MR_KEY_COUNT] = {64.56f, 84.88f, 105.2f, 125.52f, 145.84f};   // centred under the screen
+constexpr float kPanelW = 213.9f, kPanelH = 112.0f, kRadius = 7.0f;   // sized from the measured glass
+constexpr float kWinX = 9.7f, kWinY = 13.4f, kWinW = 194.5f, kWinH = 62.75f;
+constexpr float kRowY = 95.65f, kKey = 9.5f;   // 9.5 mm LED buttons, no printed caps
+constexpr float kKeyX[MR_KEY_COUNT] = {66.31f, 86.63f, 106.95f, 127.27f, 147.59f};   // centred under the screen
 constexpr const char* kKeyName[MR_KEY_COUNT] = {"A", "B", "WIDE", "HOLD", "RESET"};
-constexpr float kKnobX = 188.4f, kKnobR = 11.0f;
+constexpr float kKnobX = 191.9f, kKnobR = 11.0f;
 constexpr float kMargin = 10.0f;   // stage around the panel, mm
 
 const juce::Colour cStage(0xff1d1d1d), cBody(0xffd7d7d2), cBodyShade(0xff9d9d97), cKey(0xffecece8),
