@@ -3,7 +3,7 @@
 namespace {
 // B Slab front panel, millimetres (same numbers as mr1_parts.py)
 constexpr float kPanelW = 213.9f, kPanelH = 112.0f, kRadius = 7.0f;   // sized from the measured glass
-constexpr float kWinX = 9.7f, kWinY = 13.4f, kWinW = 194.5f, kWinH = 62.75f;
+constexpr float kWinX = 10.41f, kWinY = 13.575f, kWinW = 193.08f, kWinH = 62.4f;   // lit area 191.08 x 60.40 + 1 mm
 constexpr float kRowY = 95.65f, kKey = 9.5f;   // 9.5 mm LED buttons, no printed caps
 constexpr float kKeyX[MR_KEY_COUNT] = {66.31f, 86.63f, 106.95f, 127.27f, 147.59f};   // centred under the screen
 constexpr const char* kKeyName[MR_KEY_COUNT] = {"A", "B", "WIDE", "HOLD", "RESET"};

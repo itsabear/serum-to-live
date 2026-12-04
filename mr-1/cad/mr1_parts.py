@@ -20,12 +20,12 @@ from manifold3d import Manifold, CrossSection, JoinType, FillRule, set_circular_
 set_circular_segments(64)
 
 # ---------------------------------------------------------------- parameters
-SG_W, SG_H = 208.5, 69.75  # screen cover glass outline, measured 4 Dec
+SG_W, SG_H = 208.5, 69.75  # glass, calipers 4 Dec (drawing: 207.78 x 69.80; pocket uses the larger)
 SG_T       = 6.0           # glass + LCD + backlight, front to back (estimate)
 CLIP_GAP   = 1.5           # clip posts stop this far short of the screen back, so the
                             # screws always pull the clips onto it: works for SG_T 4.5 .. 8
-AA_W, AA_H = 192.5, 60.75  # lit area: 8 mm borders each side, 4.5 mm top (bottom assumed 4.5)
-AA_DX, AA_DY = 0.0, 0.0    # sides measured equal; vertical assumes equal top/bottom
+AA_W, AA_H = 191.08, 60.40 # lit area, Waveshare drawing: borders 8.35 sides, 4.70 top and bottom
+AA_DX, AA_DY = 0.0, 0.0    # centred both ways (Waveshare drawing)
 ACR_T      = 2.0           # smoked acrylic window
 FIT        = 0.3           # clearance per side for glass / acrylic
 
